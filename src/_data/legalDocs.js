@@ -25,16 +25,19 @@ function compose(game, lang, doc) {
     name: game.name[lang] ?? game.name.default,
     about: game.about[lang],
     currencies: game.currencies?.[lang],
+    // Optional per-game sentences that replace a library default (ko and en libraries only).
+    currencyEarn: game.currencyEarn?.[lang], cosmeticsNote: game.cosmeticsNote?.[lang],
     studio: studio.name, email: studio.email, web: studio.web
   };
-  if (!g.about || (g.currency && !g.currencies)) throw new Error(`${game.id}: game text missing for ${lang}`);
+  if (!g.about || (g.currency && !g.currencies) || (game.currencyEarn && !g.currencyEarn) || (game.cosmeticsNote && !g.cosmeticsNote)) throw new Error(`${game.id}: game text missing for ${lang}`);
   for (const [flag, value] of Object.entries(lib.only ?? {})) {
     if (Boolean(g[flag]) !== value) throw new Error(`${game.id}: the ${lang} legal library has no text for ${flag}=${Boolean(g[flag])} yet`);
   }
   const sections = lib[doc].map((section) => section(g)).filter(Boolean)
     .map((s, i) => ({ heading: lib.ui.heading ? lib.ui.heading(i + 1, s.h) : `${i + 1}. ${s.h}`, paragraphs: s.p }));
   const title = lib.ui[`${doc}Title`](g.name);
-  const meta = [`${lib.ui.effective}: ${lib.ui.date(game.effective)}`];
+  // A draft before its release date has `effective: ""` and its own wording for the date (`effectiveText`).
+  const meta = [`${lib.ui.effective}: ${game.effective ? lib.ui.date(game.effective) : game.effectiveText[lang]}`];
   if (lib.ui.translationNote) meta.push(lib.ui.translationNote);
   const text = [title, meta.join("\n"), ...sections.map((s) => [s.heading, ...s.paragraphs].join("\n"))].join("\n\n");
   return { title, meta, sections, text, url: origin + pagePath(lang, game.id, doc) };

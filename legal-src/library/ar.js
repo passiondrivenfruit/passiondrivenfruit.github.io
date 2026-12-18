@@ -6,7 +6,7 @@ const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي�
 module.exports = {
   // Written for Minesweeku and Minesweeper (v4) only: other combinations of the flags below need the
   // alternative sentences added first (see ko/en/ja/zh), and the build refuses them until then.
-  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true },
+  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
   ui: {
     languageName: "العربية",
     dir: "rtl",

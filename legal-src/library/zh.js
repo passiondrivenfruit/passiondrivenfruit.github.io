@@ -3,6 +3,9 @@ const S = (h, ...p) => ({ h, p: p.flat().filter(Boolean) });
 const GOOGLE = "Google 隐私权政策：https://policies.google.com/privacy · Google 如何使用合作伙伴网站的信息：https://policies.google.com/technologies/partner-sites";
 
 module.exports = {
+  // Attention Is All You Idle sentence variants (rewarded-only ads, image-only sharing, game-specific
+  // currency and cosmetics sentences) exist in ko and en only so far.
+  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
   ui: {
     languageName: "简体中文",
     termsTitle: (n) => `${n} 服务条款`,
