@@ -5,7 +5,7 @@ const GOOGLE = "Политика конфиденциальности Google: ht
 module.exports = {
   // Attention Is All You Idle sentence variants (rewarded-only ads, image-only sharing, game-specific
   // currency and cosmetics sentences) exist in ko and en only so far.
-  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
+  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "Русский",
     termsTitle: (n) => `Условия использования ${n}`,
@@ -117,6 +117,7 @@ module.exports = {
     (g) => g.ads && S("Средства автоматического сбора и отказ от них",
       "Игра не использует файлы cookie. Рекламный SDK использует рекламный идентификатор устройства и идентификатор набора приложений как средства автоматического сбора.",
       "Игрок может отказаться, сбросив или удалив рекламный идентификатор в меню рекламы настроек Android (в зависимости от устройства: «Google › Реклама» или «Конфиденциальность › Реклама»). Игра останется доступной, но будет показывать неперсонализированную рекламу."),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Обновления внутри приложения Google Play",
       "Игра использует функцию обновления внутри приложения Google Play для проверки новых версий и предложения обновления. Проверка выполняется через приложение Google Play Маркет на устройстве; Google обрабатывает сведения по собственным правилам использования Google Play. Студия не получает сведения в этом процессе.", GOOGLE),
     (g) => S("Правовые основания обработки",

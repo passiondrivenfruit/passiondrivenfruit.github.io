@@ -5,7 +5,7 @@ const GOOGLE = "Google 隐私权政策：https://policies.google.com/privacy · 
 module.exports = {
   // Attention Is All You Idle sentence variants (rewarded-only ads, image-only sharing, game-specific
   // currency and cosmetics sentences) exist in ko and en only so far.
-  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
+  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "简体中文",
     termsTitle: (n) => `${n} 服务条款`,
@@ -119,6 +119,7 @@ module.exports = {
     (g) => g.ads && S("自动收集装置的设置、运行与拒绝",
       "游戏不使用 Cookie。但广告 SDK 会将设备的广告 ID 和应用集 ID 用作自动收集装置。",
       "玩家可在 Android 设置的广告菜单（因设备而异，为\"Google › 广告\"或\"隐私 › 广告\"）中重置或删除广告 ID 以拒绝。拒绝后仍可使用游戏，并显示非个性化广告。"),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Google Play 应用内更新",
       "游戏使用 Google Play 应用内更新功能检查新版本并提示玩家更新。此检查通过设备的 Google Play 商店应用进行，Google 会依据其 Google Play 相关政策处理信息。工作室不会在此过程中收到信息。",
       GOOGLE),

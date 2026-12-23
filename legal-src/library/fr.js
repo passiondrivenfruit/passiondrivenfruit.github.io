@@ -6,7 +6,7 @@ const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet"
 module.exports = {
   // Written for Minesweeku and Minesweeper (v4) only: other combinations of the flags below need the
   // alternative sentences added first (see ko/en/ja/zh), and the build refuses them until then.
-  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
+  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "Français",
     termsTitle: (n) => `Conditions d'utilisation de ${n}`,
@@ -118,6 +118,7 @@ module.exports = {
     (g) => g.ads && S("Outils de collecte automatique et refus",
       "Le Jeu n'utilise pas de cookies. Le SDK publicitaire utilise toutefois l'identifiant publicitaire et l'identifiant de groupe d'applications de l'appareil comme outils de collecte automatique.",
       "Le joueur peut les refuser en réinitialisant ou en supprimant l'identifiant publicitaire dans le menu des annonces des réglages Android (« Google › Annonces » ou « Confidentialité › Annonces » selon l'appareil). Le Jeu reste utilisable, avec des publicités non personnalisées."),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Mises à jour intégrées à Google Play",
       "Le Jeu utilise la fonction de mise à jour intégrée à Google Play pour rechercher les nouvelles versions et proposer leur installation. Cette vérification passe par l'application Play Store de l'appareil ; Google traite les informations conformément à ses règles relatives à Google Play. Le Studio ne reçoit aucune information à cette occasion.",
       GOOGLE),

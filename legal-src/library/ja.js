@@ -5,7 +5,7 @@ const GOOGLE = "Google プライバシーポリシー：https://policies.google.
 module.exports = {
   // Attention Is All You Idle sentence variants (rewarded-only ads, image-only sharing, game-specific
   // currency and cosmetics sentences) exist in ko and en only so far.
-  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
+  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "日本語",
     termsTitle: (n) => `${n} 利用規約`,
@@ -119,6 +119,7 @@ module.exports = {
     (g) => g.ads && S("自動取得の仕組みとその拒否",
       "本ゲームは Cookie を使用しません。ただし、広告 SDK が端末の広告 ID とアプリセット ID を自動取得の仕組みとして使用します。",
       "利用者は、Android の設定の広告メニュー（端末により「Google › 広告」または「プライバシー › 広告」）で広告 ID をリセットまたは削除して拒否できます。拒否しても本ゲームを利用でき、パーソナライズされていない広告が表示されます。"),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Google Play のアプリ内アップデート",
       "ゲームは新しいバージョンを確認して更新を案内するため、Google Play のアプリ内アップデート機能を使用します。この確認は端末の Google Play ストア アプリを通じて行われ、Google は Google Play の利用に関する独自のポリシーに従って情報を取り扱います。この過程でスタジオが情報を受け取ることはありません。",
       GOOGLE),

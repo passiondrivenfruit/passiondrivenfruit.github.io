@@ -6,7 +6,7 @@ const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي�
 module.exports = {
   // Written for Minesweeku and Minesweeper (v4) only: other combinations of the flags below need the
   // alternative sentences added first (see ko/en/ja/zh), and the build refuses them until then.
-  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false },
+  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "العربية",
     dir: "rtl",
@@ -120,6 +120,7 @@ module.exports = {
     (g) => g.ads && S("أدوات الجمع التلقائي وكيفية رفضها",
       "لا تستخدم اللعبة ملفات تعريف الارتباط (Cookies)، لكن حزمة الإعلانات تستخدم المعرّف الإعلاني ومعرّف مجموعة التطبيقات في الجهاز كأدوات جمع تلقائي.",
       "يمكن للاعب رفضها بإعادة تعيين المعرّف الإعلاني أو حذفه من قائمة الإعلانات في إعدادات Android (\"Google › الإعلانات\" أو \"الخصوصية › الإعلانات\" حسب الجهاز). وتبقى اللعبة متاحة مع إعلانات غير مخصصة."),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("التحديثات داخل تطبيق Google Play",
       "تستخدم اللعبة ميزة التحديث داخل التطبيق في Google Play للتحقق من الإصدارات الجديدة وإرشاد اللاعب إلى التحديث. ويتم هذا التحقق عبر تطبيق متجر Google Play على الجهاز، وتعالج Google المعلومات وفق سياساتها الخاصة باستخدام Google Play. ولا يتلقى الاستوديو أي معلومات في هذه العملية.",
       GOOGLE),
