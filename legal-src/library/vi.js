@@ -5,7 +5,7 @@ const GOOGLE = "Chính sách quyền riêng tư của Google: https://policies.g
 module.exports = {
   // Written for Minesweeku and Minesweeper (v4) only: other combinations of the flags below need the
   // alternative sentences added first (see ko/en/ja/zh), and the build refuses them until then.
-  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true },
+  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "Tiếng Việt",
     termsTitle: (n) => `Điều khoản dịch vụ ${n}`,
@@ -117,6 +117,7 @@ module.exports = {
     (g) => g.ads && S("Công cụ thu thập tự động và cách từ chối",
       "Trò chơi không sử dụng cookie. Tuy nhiên, SDK quảng cáo sử dụng mã nhận dạng quảng cáo và mã bộ ứng dụng của thiết bị làm công cụ thu thập tự động.",
       "Người chơi có thể từ chối bằng cách đặt lại hoặc xóa mã nhận dạng quảng cáo trong mục quảng cáo của cài đặt Android (tùy thiết bị là \"Google › Quảng cáo\" hoặc \"Quyền riêng tư › Quảng cáo\"). Vẫn có thể dùng Trò chơi, với quảng cáo không được cá nhân hóa."),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Cập nhật trong ứng dụng của Google Play",
       "Trò chơi dùng tính năng cập nhật trong ứng dụng của Google Play để kiểm tra phiên bản mới và hướng dẫn người chơi cập nhật. Việc kiểm tra diễn ra qua ứng dụng Cửa hàng Google Play trên thiết bị; Google xử lý thông tin theo chính sách riêng về Google Play. Studio không nhận thông tin trong quá trình này.",
       GOOGLE),

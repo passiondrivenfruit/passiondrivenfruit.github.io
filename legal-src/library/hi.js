@@ -3,6 +3,9 @@ const S = (h, ...p) => ({ h, p: p.flat().filter(Boolean) });
 const GOOGLE = "Google की गोपनीयता नीति: https://policies.google.com/privacy · Google भागीदार साइटों की जानकारी का उपयोग कैसे करता है: https://policies.google.com/technologies/partner-sites";
 
 module.exports = {
+  // Attention Is All You Idle sentence variants (rewarded-only ads, image-only sharing, game-specific
+  // currency and cosmetics sentences) exist in ko and en only so far.
+  only: { rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "हिन्दी",
     termsTitle: (n) => `${n} की सेवा की शर्तें`,
@@ -114,6 +117,7 @@ module.exports = {
     (g) => g.ads && S("स्वचालित संग्रह उपकरण और उनसे मना करना",
       "गेम कुकीज़ का उपयोग नहीं करता। हालांकि विज्ञापन SDK डिवाइस की विज्ञापन ID और ऐप सेट ID को स्वचालित संग्रह उपकरण के रूप में उपयोग करता है।",
       "खिलाड़ी Android सेटिंग के विज्ञापन मेनू (डिवाइस के अनुसार ‘Google › विज्ञापन’ या ‘गोपनीयता › विज्ञापन’) में विज्ञापन ID रीसेट या मिटाकर मना कर सकता है। गेम चलता रहेगा और गैर-वैयक्तिकृत विज्ञापन दिखेंगे।"),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Google Play इन-ऐप अपडेट",
       "गेम नए संस्करण जाँचने और अपडेट का संकेत देने के लिए Google Play इन-ऐप अपडेट सुविधा का उपयोग करता है। यह जाँच डिवाइस के Google Play Store ऐप से होती है; Google, Google Play की अपनी नीतियों के अनुसार जानकारी संसाधित करता है। इस प्रक्रिया में स्टूडियो को जानकारी नहीं मिलती।", GOOGLE),
     (g) => S("प्रसंस्करण के कानूनी आधार",

@@ -6,7 +6,7 @@ const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "jul
 module.exports = {
   // Written for Minesweeku and Minesweeper (v4) only: other combinations of the flags below need the
   // alternative sentences added first (see ko/en/ja/zh), and the build refuses them until then.
-  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true },
+  only: { ump: true, adsChoice: true, inGameConsent: true, legalDownload: true, noBackup: false, adsDataConsent: true, rewardedOnly: false, shareImageOnly: false, currencyEarn: false, cosmeticsNote: false, iap: false, timeCheck: false },
   ui: {
     languageName: "Português",
     termsTitle: (n) => `Termos de uso de ${n}`,
@@ -118,6 +118,7 @@ module.exports = {
     (g) => g.ads && S("Ferramentas de coleta automática e como recusá-las",
       "O Jogo não usa cookies. O SDK de anúncios, porém, usa o ID de publicidade e o ID do conjunto de apps do dispositivo como ferramentas de coleta automática.",
       "O jogador pode recusar redefinindo ou excluindo o ID de publicidade no menu de anúncios das configurações do Android (\"Google › Anúncios\" ou \"Privacidade › Anúncios\", conforme o aparelho). O Jogo continua disponível, com anúncios não personalizados."),
+    () => null, // information processed when buying paid items: ko and en only so far (`only.iap`)
     (g) => g.inAppUpdate && S("Atualizações no app do Google Play",
       "O Jogo usa o recurso de atualização no app do Google Play para verificar novas versões e orientar o jogador a atualizar. Essa verificação ocorre pelo app Google Play Store do dispositivo; o Google trata as informações conforme suas próprias políticas do Google Play. O Estúdio não recebe informações nesse processo.",
       GOOGLE),
