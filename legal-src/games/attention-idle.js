@@ -53,6 +53,7 @@ module.exports = {
     share: true,           // paper cover image via the Android share sheet (game #170)
     shareImageOnly: true,  // no friend invite and no share reward
     inAppUpdate: false,    // Google Play in-app updates
-    legalHost: true        // the document download reaches GitHub Pages, which keeps access logs
+    legalHost: true,       // the document download reaches GitHub Pages, which keeps access logs
+    timeCheck: true        // reads the website's time on launch and return (against clock changes)
   }
 };
